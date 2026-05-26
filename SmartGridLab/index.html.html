@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Grid Lab</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f7fb;
+    color:#222;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    background:linear-gradient(90deg,#08142c,#0b3c78);
+    padding:18px 40px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    list-style:none;
+    flex-wrap:wrap;
+}
+
+nav ul li{
+    margin:0 14px;
+    position:relative;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#00d9ff;
+}
+
+nav ul li a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0%;
+    height:2px;
+    background:#00d9ff;
+    transition:0.3s;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+.separator{
+    color:rgba(255,255,255,0.4);
+}
+
+/* ================= HERO SECTION ================= */
+
+.hero{
+
+    height:92vh;
+
+    background-image:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("images/lab-cover.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.watermark{
+    position:absolute;
+    font-size:130px;
+    font-weight:700;
+    letter-spacing:10px;
+    color:rgba(255,255,255,0.05);
+    user-select:none;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    color:white;
+    max-width:900px;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:78px;
+    margin-bottom:10px;
+}
+
+.hero-content h2{
+    font-size:34px;
+    font-weight:700;
+    color:white;
+    margin-bottom:25px;
+}
+
+.hero-content p{
+    font-size:20px;
+    line-height:1.9;
+    color:#f1f1f1;
+}
+
+/* ================= INFO SECTION ================= */
+
+.info-section{
+    margin-top:-55px;
+    position:relative;
+    z-index:10;
+    padding:0 120px;
+}
+
+.info-container{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    align-items:center;
+}
+
+.info-card{
+    background:white;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    transition:0.4s;
+    overflow:hidden;
+}
+
+.info-card:hover{
+    transform:translateY(-8px);
+}
+
+.side-card{
+
+    height:240px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:20px;
+}
+
+.side-card h3{
+    color:#0b3c78;
+    font-size:24px;
+    margin-bottom:14px;
+    font-weight:600;
+}
+
+.side-card p{
+    color:#444;
+    font-size:20px;
+    font-weight:500;
+}
+
+.incharge-card{
+    padding:25px 20px;
+    text-align:center;
+}
+
+.profile-img{
+
+    width:130px;
+    height:130px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:4px solid #0b3c78;
+
+    margin-bottom:18px;
+}
+
+.incharge-info h3{
+    color:#0b3c78;
+    font-size:26px;
+    margin-bottom:10px;
+}
+
+.incharge-info p{
+    color:#444;
+    font-size:20px;
+    font-weight:500;
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+    padding:100px 70px 60px;
+}
+
+.about h2{
+    font-size:48px;
+    color:#08142c;
+    margin-bottom:30px;
+}
+
+.about p{
+    font-size:18px;
+    line-height:2;
+    color:#444;
+}
+
+/* ================= RESEARCH ================= */
+
+.research{
+    padding:40px 70px 100px;
+}
+
+.research h2{
+    font-size:45px;
+    color:#08142c;
+    margin-bottom:25px;
+}
+
+.research-desc{
+    font-size:20px;
+    margin-bottom:35px;
+    color:#444;
+}
+
+.research-box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.research-box ul{
+    padding-left:25px;
+}
+
+.research-box ul li{
+    margin-bottom:24px;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* ================= SIMULATION ================= */
+
+.simulation{
+    padding:40px 70px 70px;
+}
+
+.simulation h2{
+    font-size:45px;
+    color:#08142c;
+    margin-bottom:35px;
+}
+
+.simulation-box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.simulation-box p{
+    font-size:18px;
+    line-height:2;
+    color:#444;
+    margin-bottom:30px;
+}
+
+.simulation-box h3{
+    color:#0b3c78;
+    margin-bottom:20px;
+    font-size:28px;
+}
+
+.simulation-box ul{
+    padding-left:25px;
+}
+
+.simulation-box ul li{
+    margin-bottom:22px;
+    font-size:18px;
+    line-height:1.9;
+}
+
+/* ================= APART ================= */
+
+.apart{
+    padding:20px 70px 100px;
+}
+
+.apart h2{
+    font-size:45px;
+    color:#08142c;
+    margin-bottom:35px;
+}
+
+.apart-box{
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.apart-box p{
+    font-size:18px;
+    line-height:2;
+    color:#444;
+}
+
+/* ================= EQUIPMENT SECTION ================= */
+
+.equipment-section{
+    padding:80px 70px 100px;
+}
+
+.equipment-banner{
+
+    background:linear-gradient(135deg,#eaf7ff,#d6f0ff);
+
+    border-radius:35px;
+
+    padding:40px 50px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:40px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+
+    margin-bottom:70px;
+
+    border:2px solid #bde7ff;
+}
+
+.equipment-text h1{
+    font-size:58px;
+    color:#0b3c78;
+    margin-bottom:18px;
+}
+
+.equipment-text p{
+    font-size:20px;
+    line-height:1.8;
+    color:#444;
+    max-width:650px;
+}
+
+.qr-box{
+
+    background:white;
+
+    padding:15px;
+
+    border-radius:22px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+
+    transition:0.4s;
+}
+
+.qr-box:hover{
+    transform:scale(1.05);
+}
+
+.qr-box img{
+    width:180px;
+    height:180px;
+    object-fit:cover;
+}
+
+.section-title{
+
+    font-size:42px;
+
+    color:#08142c;
+
+    margin-bottom:35px;
+}
+
+/* ================= TABLE ================= */
+
+.table-container{
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+
+    margin-bottom:70px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+
+    background:#0b3c78;
+
+    color:white;
+
+    padding:22px;
+
+    font-size:20px;
+}
+
+table td{
+
+    padding:20px;
+
+    font-size:18px;
+
+    border-bottom:1px solid #ddd;
+
+    text-align:center;
+    line-height:1.8;
+}
+
+table tr:hover{
+    background:#eef8ff;
+}
+
+/* ================= SOFTWARE SECTION ================= */
+
+.software-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+    margin-bottom:80px;
+}
+
+.software-card{
+
+    background:linear-gradient(145deg,#0b3c78,#0f5db3);
+
+    color:white;
+
+    padding:40px 30px;
+
+    border-radius:28px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:0.4s;
+
+    box-shadow:0 12px 30px rgba(0,0,0,0.15);
+}
+
+.software-card::before{
+
+    content:'';
+
+    position:absolute;
+
+    top:-50px;
+    right:-50px;
+
+    width:140px;
+    height:140px;
+
+    background:rgba(255,255,255,0.08);
+
+    border-radius:50%;
+}
+
+.software-card:hover{
+
+    transform:translateY(-12px) scale(1.02);
+
+    box-shadow:0 18px 40px rgba(0,0,0,0.2);
+
+    background:linear-gradient(145deg,#38bdf8,#0b3c78);
+}
+
+.software-icon{
+
+    font-size:52px;
+
+    margin-bottom:20px;
+}
+
+.software-card h3{
+
+    font-size:28px;
+
+    margin-bottom:18px;
+
+    font-weight:600;
+}
+
+.software-card p{
+
+    font-size:16px;
+
+    line-height:1.8;
+
+    color:#f1f1f1;
+}
+
+/* ================= LAB IMAGES ================= */
+
+.lab-images-section{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:25px;
+
+    flex-wrap:wrap;
+}
+
+.lab-full-img{
+
+    width:31%;
+
+    height:260px;
+
+    object-fit:cover;
+
+    border-radius:25px;
+
+    transition:0.4s;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+.lab-full-img:hover{
+
+    transform:scale(1.03);
+
+    box-shadow:0 14px 35px rgba(0,0,0,0.18);
+}
+
+/* ================= RESPONSIVE ================= */
+/* ================= FACULTY SECTION ================= */
+
+.faculty-section{
+
+    padding:100px 70px;
+}
+
+.faculty-heading{
+
+    background:linear-gradient(135deg,#d4a000,#ffcc00);
+
+    padding:28px 40px;
+
+    border-radius:60px;
+
+    margin-bottom:35px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.faculty-heading h1{
+
+    color:#0b3c78;
+
+    font-size:52px;
+
+    text-align:center;
+}
+
+.faculty-stats{
+
+    background:white;
+
+    border:4px solid #111;
+
+    border-radius:30px;
+
+    padding:35px;
+
+    text-align:center;
+
+    margin-bottom:50px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.faculty-stats h2{
+
+    color:#8a0054;
+
+    font-size:34px;
+
+    margin-bottom:10px;
+}
+
+.faculty-table-container{
+
+    overflow-x:auto;
+}
+
+.faculty-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:white;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.faculty-table th{
+
+    background:#1db6c9;
+
+    color:#8a0054;
+
+    font-size:28px;
+
+    padding:22px;
+
+    border:3px solid #0ea5b7;
+}
+
+.faculty-table td{
+
+    border:3px solid #0ea5b7;
+
+    padding:18px;
+
+    font-size:20px;
+
+    line-height:1.7;
+
+    font-weight:500;
+
+    transition:0.3s;
+}
+
+.faculty-table tr:hover td{
+
+    background:#eefcff;
+}
+
+.faculty-img{
+
+    width:95px;
+
+    height:95px;
+
+    object-fit:cover;
+
+    border-radius:16px;
+
+    transition:0.4s;
+}
+
+.faculty-img:hover{
+
+    transform:scale(1.08);
+}
+
+/* ================= PUBLICATION SECTION ================= */
+
+.publication-section{
+
+    padding:40px 70px 100px;
+}
+
+.publication-heading{
+
+    background:linear-gradient(135deg,#d4a000,#ffcc00);
+
+    padding:25px 40px;
+
+    border-radius:60px;
+
+    margin-bottom:50px;
+}
+
+.publication-heading h1{
+
+    color:#0b3c78;
+
+    text-align:center;
+
+    font-size:52px;
+}
+
+.publication-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+}
+
+.publication-card{
+
+    background:white;
+
+    border:3px solid #0ea5b7;
+
+    padding:35px;
+
+    transition:0.4s;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.publication-card:hover{
+
+    transform:translateY(-10px);
+
+    background:#eefcff;
+}
+
+.publication-card h2{
+
+    color:#8a0054;
+
+    font-size:38px;
+
+    margin-bottom:25px;
+
+    text-align:center;
+}
+
+.publication-card ul{
+
+    list-style:none;
+}
+
+.publication-card ul li{
+
+    font-size:24px;
+
+    margin-bottom:18px;
+
+    font-weight:600;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+
+    background:linear-gradient(135deg,#5bbf21,#0ea5b7);
+
+    padding:50px;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    flex-wrap:wrap;
+
+    gap:30px;
+
+    text-align:center;
+
+    color:#111;
+}
+
+.footer-box h3{
+
+    font-size:32px;
+
+    margin-bottom:15px;
+}
+
+.footer-box p{
+
+    font-size:22px;
+
+    margin-bottom:10px;
+
+    font-weight:500;
+}
+@media(max-width:900px){
+
+    nav ul{
+        flex-direction:column;
+    }
+
+    nav ul li{
+        margin:10px 0;
+    }
+
+    .separator{
+        display:none;
+    }
+
+    .hero{
+        height:auto;
+        padding:120px 20px;
+    }
+
+    .hero-content h1{
+        font-size:42px;
+    }
+
+    .hero-content h2{
+        font-size:24px;
+    }
+
+    .hero-content p{
+        font-size:16px;
+    }
+
+    .watermark{
+        font-size:55px;
+        letter-spacing:4px;
+    }
+
+    .info-section{
+        padding:0 25px;
+    }
+
+    .info-container{
+        grid-template-columns:1fr;
+    }
+
+    .about,
+    .research,
+    .simulation,
+    .apart,
+    .equipment-section{
+        padding:60px 25px;
+    }
+
+    .equipment-banner{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .equipment-text h1{
+        font-size:40px;
+    }
+
+    .section-title{
+        font-size:32px;
+    }
+
+    .lab-images-section{
+        flex-direction:column;
+    }
+
+    .lab-full-img{
+        width:100%;
+        height:auto;
+    }
+
+}
+/* ================= PREMIUM WEBSITE UPGRADE ================= */
+
+/* BODY GLOW */
+
+body{
+
+    background:
+    radial-gradient(circle at top left, rgba(56,189,248,0.08), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(14,165,233,0.08), transparent 25%),
+    #f5f7fb;
+
+    overflow-x:hidden;
+}
+
+/* PREMIUM NAVBAR */
+
+nav{
+
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(255,255,255,0.1);
+
+    transition:0.4s;
+}
+
+.nav-scrolled{
+
+    background:rgba(8,20,44,0.92);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:0 10px 35px rgba(0,0,0,0.25);
+}
+
+/* HERO ANIMATION */
+
+.hero-content h1{
+
+    animation:fadeDown 1s ease;
+}
+
+.hero-content h2{
+
+    animation:fadeUp 1.2s ease;
+}
+
+.hero-content p{
+
+    animation:fadeUp 1.4s ease;
+}
+
+/* FLOATING EFFECT */
+
+.info-card,
+.research-box,
+.simulation-box,
+.apart-box,
+.table-container,
+.publication-card{
+
+    transition:0.45s ease;
+}
+
+.info-card:hover,
+.research-box:hover,
+.simulation-box:hover,
+.apart-box:hover,
+.table-container:hover,
+.publication-card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:0 18px 45px rgba(0,0,0,0.15);
+}
+
+/* GLASS EFFECT */
+
+.research-box,
+.simulation-box,
+.apart-box,
+.table-container,
+.publication-card,
+.faculty-stats{
+
+    background:rgba(255,255,255,0.75);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,0.4);
+}
+
+/* SECTION HEADING EFFECT */
+
+.about h2,
+.research h2,
+.simulation h2,
+.apart h2,
+.section-title{
+
+    position:relative;
+
+    display:inline-block;
+}
+
+.about h2::after,
+.research h2::after,
+.simulation h2::after,
+.apart h2::after,
+.section-title::after{
+
+    content:'';
+
+    position:absolute;
+
+    left:0;
+    bottom:-10px;
+
+    width:70%;
+
+    height:5px;
+
+    border-radius:20px;
+
+    background:linear-gradient(90deg,#0ea5e9,#38bdf8);
+}
+
+/* SOFTWARE CARDS */
+
+.software-card{
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.software-card::after{
+
+    content:'';
+
+    position:absolute;
+
+    width:250px;
+    height:250px;
+
+    background:rgba(255,255,255,0.06);
+
+    border-radius:50%;
+
+    top:-120px;
+    right:-120px;
+}
+
+/* IMAGE EFFECT */
+
+.lab-full-img{
+
+    transition:0.5s ease;
+}
+
+.lab-full-img:hover{
+
+    transform:scale(1.05) rotate(1deg);
+
+    box-shadow:0 18px 40px rgba(0,0,0,0.22);
+}
+
+/* FACULTY IMAGE GLOW */
+
+.faculty-img{
+
+    border:3px solid transparent;
+
+    transition:0.4s;
+}
+
+.faculty-img:hover{
+
+    border-color:#38bdf8;
+
+    box-shadow:0 0 20px rgba(56,189,248,0.5);
+
+    transform:scale(1.08);
+}
+
+/* TABLE EFFECT */
+
+.faculty-table tr,
+table tr{
+
+    transition:0.3s ease;
+}
+
+.faculty-table tr:hover,
+table tr:hover{
+
+    transform:scale(1.005);
+}
+
+/* FOOTER PREMIUM */
+
+.footer{
+
+    position:relative;
+
+    overflow:hidden;
+}
+
+.footer::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:350px;
+    height:350px;
+
+    background:rgba(255,255,255,0.08);
+
+    border-radius:50%;
+
+    top:-120px;
+    left:-120px;
+}
+
+.footer::after{
+
+    content:'';
+
+    position:absolute;
+
+    width:300px;
+    height:300px;
+
+    background:rgba(255,255,255,0.08);
+
+    border-radius:50%;
+
+    bottom:-120px;
+    right:-120px;
+}
+
+/* SCROLL REVEAL */
+
+.about,
+.research,
+.simulation,
+.apart,
+.equipment-section,
+.faculty-section,
+.publication-section{
+
+    opacity:0;
+
+    transform:translateY(60px);
+
+    transition:1s ease;
+}
+
+.active-reveal{
+
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+/* KEYFRAMES */
+
+@keyframes fadeDown{
+
+    from{
+
+        opacity:0;
+        transform:translateY(-50px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+        transform:translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<ul>
+
+<li><a href="#">Home</a></li>
+<li class="separator">|</li>
+
+<li><a href="#">People</a></li>
+<li class="separator">|</li>
+
+<li><a href="#">Equipments</a></li>
+<li class="separator">|</li>
+
+<li><a href="#">Work Table Allotment</a></li>
+<li class="separator">|</li>
+
+<li><a href="#">Publications</a></li>
+<li class="separator">|</li>
+
+<li><a href="#">Reports</a></li>
+<li class="separator">|</li>
+
+<li><a href="#">Notifications</a></li>
+
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="watermark">SMART GRID LAB</div>
+
+<div class="hero-content">
+
+<h1>Smart Grid Lab</h1>
+
+<h2>AB1 - 707C</h2>
+
+<p>
+Advancing research and development in Smart Grid Technologies,
+Renewable Energy Systems, Power Electronics and
+Real-Time Digital Simulation.
+</p>
+
+</div>
+
+</section>
+
+<!-- INFO -->
+
+<section class="info-section">
+
+<div class="info-container">
+
+<div class="info-card side-card">
+
+<h3>Year of Establishment</h3>
+
+<p>2013</p>
+
+</div>
+
+<div class="info-card incharge-card">
+
+<img src="images/lab_incharge.png" class="profile-img">
+
+<div class="incharge-info">
+
+<h3>Lab In-charge</h3>
+
+<p>Dr. Vijaya Priya R</p>
+
+</div>
+
+</div>
+
+<div class="info-card side-card">
+
+<h3>Lab Technician</h3>
+
+<p>Mr. Parthasarathy S</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about">
+
+<h2>About Smart Grid Laboratory</h2>
+
+<p>
+The development of a Smart Grid Lab marks a significant step forward in advancing research and development in the field of smart grid technologies.
+This initiative is built upon micro sources, including a 5KW solar power generation system and a 2KW wind generation system.
+</p>
+
+</section>
+
+<!-- RESEARCH -->
+
+<section class="research">
+
+<h2>Key Areas of Research and Development</h2>
+
+<p class="research-desc">
+The Smart Grid Lab facilitates research and development in the following domains:
+</p>
+
+<div class="research-box">
+
+<ul>
+
+<li>
+<b>Smart Grid Technologies:</b>
+Exploring innovative solutions for optimizing grid operations and enhancing energy management.
+</li>
+
+<li>
+<b>Photovoltaic Applications:</b>
+Investigating the efficiency and integration of solar power systems within the grid.
+</li>
+
+<li>
+<b>Wind Generation Systems:</b>
+Developing and testing new methods for harnessing wind energy.
+</li>
+
+<li>
+<b>Storage Solutions:</b>
+Focusing on energy storage technologies to improve grid reliability and performance.
+</li>
+
+<li>
+<b>Power System Studies:</b>
+Conducting comprehensive analyses of power systems to identify and implement improvements.
+</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<!-- SIMULATION -->
+
+<section class="simulation">
+
+<h2>Real-Time Digital Simulation</h2>
+
+<div class="simulation-box">
+
+<p>
+
+A critical component of the Smart Grid Lab is the use of
+real-time digital simulation to support
+hardware-in-the-loop simulations in power systems,
+power electronics and drives applications.
+
+This is achieved through the
+OPAL RT Real-Time Digital Simulator.
+
+</p>
+
+<h3>Features of the OPAL RT Simulator (OP4500)</h3>
+
+<ul>
+
+<li>
+Processor and Co-Processor:
+Equipped with 4 cores of 3.3 GHz Intel i7 processors paired with a Xilinx Kintex 7 FPGA Co-processor.
+</li>
+
+<li>
+Simulation Capabilities:
+Capable of executing models with up to 8-µs loop time on the Intel CPU and less than 250 ns for subsystems on the FPGA.
+</li>
+
+<li>
+Compatibility:
+Works seamlessly with RT-LAB, MATLAB, Simulink, Real-Time Workshop (RTW), Xilinx System Generator and LabVIEW.
+</li>
+
+</ul>
+
+</div>
+
+</section>
+
+<!-- APART -->
+
+<section class="apart">
+
+<h2>What Set Us Apart?</h2>
+
+<div class="apart-box">
+
+<p>
+
+A dedicated lab for research and product development where
+UG, PG, Research Scholars and Faculty members carry out
+research activities, training programmes, FDPs and various
+technical developments in the field of Smart Grid Technologies.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- EQUIPMENT -->
+
+<section class="equipment-section">
+
+<div class="equipment-banner">
+
+<div class="equipment-text">
+
+<h1>Equipments Available</h1>
+
+<p>
+Explore the complete list of Smart Grid Laboratory
+equipments, experimental setups and technical resources.
+</p>
+
+</div>
+
+<div class="qr-box">
+
+<img src="images/qr.png" alt="QR Code">
+
+</div>
+
+</div>
+
+<h2 class="section-title">List of Major Equipments</h2>
+
+<div class="table-container">
+
+<table>
+
+<tr>
+<th>S.No</th>
+<th>Equipment Name</th>
+<th>Description</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>OPAL RT Simulator</td>
+<td>
+Advanced real-time digital simulator used for Hardware-in-the-Loop (HIL)
+simulation in Smart Grid, Power Electronics and Drive applications.
+</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Solar Power Generation System</td>
+<td>
+5KW photovoltaic generation setup used for renewable energy
+research, testing and grid integration studies.
+</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Wind Energy System</td>
+<td>
+2KW wind generation experimental setup for studying wind energy
+conversion and hybrid renewable systems.
+</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>DSP Controller Kits</td>
+<td>
+Digital Signal Processing based controller kits used for
+real-time embedded control and automation applications.
+</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Power Electronics Workbench</td>
+<td>
+Advanced converter and inverter experimentation platform
+for power electronics research and development.
+</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Digital Storage Oscilloscope</td>
+<td>
+High-frequency waveform analysis equipment used for
+electrical signal monitoring and diagnostics.
+</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Battery Storage System</td>
+<td>
+Energy storage setup used for battery charging,
+discharging and Smart Grid integration studies.
+</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Solar PV Training Kit</td>
+<td>
+Practical training module designed for solar panel
+performance analysis and renewable energy experiments.
+</td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>Alternator Based Power Generation Setup</td>
+<td>
+Experimental platform for grid synchronization,
+protection studies and power generation analysis.
+</td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>Power Quality Analyzer</td>
+<td>
+Monitoring system used for analyzing harmonics,
+voltage fluctuations and power quality disturbances.
+</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- SOFTWARE -->
+
+<h2 class="section-title">Softwares Available</h2>
+
+<div class="software-container">
+
+<div class="software-card">
+
+<div class="software-icon">💻</div>
+
+<h3>MATLAB R2024a</h3>
+
+<p>
+Advanced numerical computing and simulation software
+widely used for Smart Grid analysis and modelling.
+</p>
+
+</div>
+
+<div class="software-card">
+
+<div class="software-icon">☀️</div>
+
+<h3>SAS1000L</h3>
+
+<p>
+Solar Array Simulation software used for
+photovoltaic system analysis and testing.
+</p>
+
+</div>
+
+<div class="software-card">
+
+<div class="software-icon">🐍</div>
+
+<h3>Python 2.7</h3>
+
+<p>
+Programming environment for automation,
+data analysis and Smart Grid research applications.
+</p>
+
+</div>
+
+</div>
+
+<!-- LAB IMAGES -->
+
+<section class="lab-images-section">
+
+<img src="images/roof.png" class="lab-full-img">
+
+<img src="images/roof2.png" class="lab-full-img">
+
+<img src="images/roof4.png" class="lab-full-img">
+
+</section>
+
+</section>
+<!-- ================= FACULTY & STUDENTS SECTION ================= -->
+
+<section class="faculty-section">
+
+<div class="faculty-heading">
+
+<h1>Faculty & Students Associated</h1>
+
+</div>
+
+<div class="faculty-stats">
+
+<h2>
+No. of Faculty Members: 09 &nbsp; ; &nbsp;
+Research Scholars: 13
+</h2>
+
+<h2>
+UG Students : 10; PG Students: 05
+</h2>
+
+</div>
+
+<div class="faculty-table-container">
+
+<table class="faculty-table">
+
+<tr>
+
+<th>Photo</th>
+
+<th>Name of the Faculty</th>
+
+<th>Area of Interest</th>
+
+</tr>
+
+<tr>
+
+<td>
+<img src="images/fac1.png" class="faculty-img">
+</td>
+
+<td>Dr. Prabhakar M</td>
+
+<td>
+Power Electronics
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+<img src="images/fac2.png" class="faculty-img">
+</td>
+
+<td>Dr. L. Premalatha</td>
+
+<td>
+Power systems - Smart grid and EV integration
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+<img src="images/fac3.png" class="faculty-img">
+</td>
+
+<td>Dr. Sreedevi V T</td>
+
+<td>
+High gain DC-DC converters for solar PV applications.
+IoT based automation applications in electrical engineering.
+Performance enhancement of power electronic systems LED drivers
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+<img src="images/fac4.png" class="faculty-img">
+</td>
+
+<td>Dr. T. Deepa</td>
+
+<td>
+Process Control and Soft Computing Techniques.
+Power Electronics, Electric Vehicles, Control system
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+<img src="images/fac5.png" class="faculty-img">
+</td>
+
+<td>Dr. Jamuna K</td>
+
+<td>
+Power System State Estimation;
+Micro grid Control
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+<img src="images/fac6.png" class="faculty-img">
+</td>
+
+<td>Dr. D. Subbulekshmi</td>
+
+<td>
+Process Control,
+Soft Computing Techniques,
+System Identification,
+Medical Image processing with Sensor and Controller
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+<img src="images/fac7.png" class="faculty-img">
+</td>
+
+<td>Dr. Nilanjan Tiwari</td>
+
+<td>
+Synthesis of Power Converter Topologies for Renewable Energy Systems and Microgrid applications
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+<img src="images/fac8.png" class="faculty-img">
+</td>
+
+<td>Dr. Meenakshi J</td>
+
+<td>
+Power Electronic based system for Distributed Generation,
+Microgrids and EV’s,
+Passive and Active Filter Design for Inverters
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+<img src="images/fac9.png" class="faculty-img">
+</td>
+
+<td>Dr. Sitharthan R</td>
+
+<td>
+Renewable energy resources,
+Smart grid,
+Internet of Things
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- ================= PUBLICATIONS SECTION ================= -->
+
+<section class="publication-section">
+
+<div class="publication-heading">
+
+<h1>Publications & Patents</h1>
+
+</div>
+
+<div class="publication-grid">
+
+<div class="publication-card">
+
+<h2>2025 (as on July)</h2>
+
+<ul>
+
+<li>Journals: 05</li>
+
+<li>Conferences: 02</li>
+
+<li>Book Chapters: 01</li>
+
+<li>Patent: 01</li>
+
+</ul>
+
+</div>
+
+<div class="publication-card">
+
+<h2>2024</h2>
+
+<ul>
+
+<li>Journals: 07</li>
+
+<li>Conferences: 02</li>
+
+<li>Book Chapters: 03</li>
+
+<li>Patents: 02</li>
+
+</ul>
+
+</div>
+
+<div class="publication-card">
+
+<h2>2023</h2>
+
+<ul>
+
+<li>Journals: 09</li>
+
+<li>Conferences: 05</li>
+
+<li>Book Chapters: 04</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+<div class="footer-box">
+
+<h3>Lab Technician</h3>
+
+<p>parthasarathy.s@vit.ac.in</p>
+
+<p>7418775455</p>
+
+</div>
+
+<div class="footer-box">
+
+<h3>Lab In-charge</h3>
+
+<p>vijayapriya.r@vit.ac.in</p>
+
+<p>9994790767</p>
+
+</div>
+
+</footer>
+<!-- ================= PREMIUM ANIMATION SCRIPT ================= -->
+
+<script>
+
+// NAVBAR SHADOW ON SCROLL
+
+window.addEventListener("scroll", function(){
+
+    const nav = document.querySelector("nav");
+
+    nav.classList.toggle("nav-scrolled", window.scrollY > 40);
+
+});
+
+// REVEAL ANIMATION
+
+const revealElements = document.querySelectorAll(
+".about, .research, .simulation, .apart, .equipment-section, .faculty-section, .publication-section"
+);
+
+window.addEventListener("scroll", revealOnScroll);
+
+function revealOnScroll(){
+
+    revealElements.forEach((element)=>{
+
+        const windowHeight = window.innerHeight;
+
+        const revealTop = element.getBoundingClientRect().top;
+
+        const revealPoint = 120;
+
+        if(revealTop < windowHeight - revealPoint){
+
+            element.classList.add("active-reveal");
+
+        }
+
+    });
+
+}
+
+revealOnScroll();
+
+</script>
+</body>
+
+</html>
